@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files and secrets
+.env
+.env*.local
+*.env
+backend/.env
+frontend/.env
+*.local
+
+# Build artifacts
+dist/
+frontend/dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated certificates (Rule 8: never commit generated certificates)
+certificates-out/
+backend/certificates-out/

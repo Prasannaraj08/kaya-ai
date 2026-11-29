@@ -1,0 +1,12 @@
+{
+  "name": "the-brand-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workshop and Certification Platform",
+  "scripts": {
+    "check:setup": "node scripts/check-setup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
