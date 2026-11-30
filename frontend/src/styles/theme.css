@@ -588,13 +588,13 @@ p {
 
 /* Notice Box */
 .notice-box {
-  background-color: var(--color-surface-alt);
-  border-left: 3px solid var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border: 1px solid rgba(4, 84, 212, 0.18);
   padding: var(--space-md) var(--space-lg);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-radius: var(--radius-sm);
   margin: var(--space-lg) 0;
   font-size: 0.92rem;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
 }
 
 .notice-box strong {
