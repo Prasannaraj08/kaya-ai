@@ -4,7 +4,12 @@
   "private": true,
   "description": "Workshop and Certification Platform",
   "scripts": {
-    "check:setup": "node scripts/check-setup.js"
+    "check:setup": "node scripts/check-setup.js",
+    "check:handoff": "node scripts/check-handoff.js",
+    "check:push": "node scripts/check-push.js",
+    "check:deploy": "node scripts/check-deploy.js",
+    "test": "npm --prefix backend test",
+    "build": "npm --prefix frontend run build"
   },
   "keywords": [],
   "author": "",

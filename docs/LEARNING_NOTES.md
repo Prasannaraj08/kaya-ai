@@ -38,3 +38,20 @@ A beginner-friendly guide explaining every file, function, and architecture deci
 - **What they do:** `package.json` manages scripts and project configuration; `.gitignore` tells Git which files (like passwords, secret keys in `.env`, and downloaded dependencies in `node_modules`) must NEVER be uploaded to GitHub.
 - **Why they exist:** Security rule #9 is non-negotiable: secrets must never leak into git history. Keeping `.gitignore` at the root guarantees safety from day one.
 - **One thing to try:** Open `.gitignore` and confirm that `.env` and `node_modules` are clearly listed.
+
+---
+
+## Phase 4: Frontend Architecture & Vercel Deployment
+
+### 1. `frontend/src/styles/theme.css`
+- **What it does:** Sets global design system CSS variables (Apple-minimal aesthetic, calm accent `#0454d4`, generous whitespace, high contrast).
+- **Why it exists:** Keeps styles consistent and predictable without heavy UI libraries like Tailwind or Bootstrap. Everything uses standard CSS variables.
+- **How data flows:** Loaded once in `main.jsx`, providing styling tokens across all React components.
+
+### 2. `frontend/src/services/dataService.js`
+- **What it does:** Centralizes all data fetching for workshops and certificates. Automatically calculates live workshop status (`Open`, `Closed`, `Completed`) against real-time clocks.
+- **Why it exists:** Provides transparent fallback to local data when deployed standalone on Vercel without an active MongoDB connection.
+
+### 3. `vercel.json`
+- **What it does:** Configures Vercel's build command (`cd frontend && npm run build`), output directory (`frontend/dist`), and Single Page Application (SPA) URL rewrites.
+- **Why it exists:** Without SPA rewrites, navigating directly to `/workshops` or `/verify/CERT-2026-AID-001` on Vercel causes a 404 error because the static web server looks for an actual file named `verify/CERT-2026-AID-001.html`. The rewrite rule sends all routes to `index.html`, allowing React Router to handle client-side rendering smoothly.
