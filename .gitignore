@@ -26,3 +26,5 @@ Thumbs.db
 # Generated certificates (Rule 8: never commit generated certificates)
 certificates-out/
 backend/certificates-out/
+
+.vercel
